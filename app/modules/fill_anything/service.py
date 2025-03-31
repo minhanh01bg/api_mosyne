@@ -1,6 +1,7 @@
 from modules.fill_anything import schemas
 from configs import configs
 from modules.utils import call_api
+
 async def fill_anything_service(data: schemas.FillAnythingSchemas):
     payload = {
         "mask": data.mask,
