@@ -1,0 +1,6 @@
+pillow
+langchain-openai
+opencv-python
+boto3
+langchain==0.3.13
+motor
