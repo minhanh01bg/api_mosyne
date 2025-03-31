@@ -13,5 +13,5 @@ COPY app /app
 WORKDIR /app
 RUN mkdir -p alembic
 RUN pip install opencv-python opencv-python-headless opencv-contrib-python-headless
-EXPOSE 7000
-CMD uvicorn main:app --reload --host 0.0.0.0 --port 7000
+EXPOSE 8000
+CMD uvicorn main:app --reload --host 0.0.0.0 --port 8000
