@@ -66,6 +66,8 @@ class Config:
     API_URL_REPLACE_BACKGROUND_IMAGE = toml_settings['runpod']['API_URL_REPLACE_BACKGROUND_IMAGE']
     # extend image
     API_URL_EXTEND_IMAGE = toml_settings['runpod']['API_URL_EXTEND_IMAGE']
+    # fill anything
+    API_URL_FILL_ANYTHING = toml_settings['runpod']['API_URL_FILL_ANYTHING']
     # accounts hieuvm
     API_KEY_HIEUVM = toml_settings['runpod']['API_KEY_HIEUVM']
     # app

@@ -9,7 +9,7 @@ async def remove_background(data: schemas.RemoveBackground):
     image = await service.remove_background_service(data)
     return {"image": image}
 
-@background.post('/replace_backgrond_prompt', status_code=status.HTTP_200_OK)
+@background.post('/replace_background_prompt', status_code=status.HTTP_200_OK)
 async def replace_background_prompt(data: schemas.ReplaceBackgroundPrompt):
     image = await service.replace_background_prompt_service(data)
     return {"image":image}

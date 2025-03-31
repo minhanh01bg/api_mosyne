@@ -15,7 +15,7 @@ warnings.filterwarnings('ignore')
 
 from modules.background.routes import background
 from modules.text_to_image.routes import text2imge
-
+from modules.fill_anything.routes import fillAnything
 
 # models.Base.metadata.create_all(bind=engine)
 
@@ -36,7 +36,9 @@ app.mount(f"/alembic", StaticFiles(directory="alembic"), name="alembic")
 app.include_router(text2imge,prefix=configs.ROUTER,
                    tags=['Text to image'])
 app.include_router(background, prefix=configs.ROUTER, tags=['Background'])
+app.include_router(fillAnything, prefix=configs.ROUTER, tags=['Fill anything'])
 app.include_router(auth, prefix=configs.ROUTER, tags=['Auth'])
+
 
 async def create_superuser(username=None, password=None, is_active=True, is_admin=True, user_id=None):
     """
