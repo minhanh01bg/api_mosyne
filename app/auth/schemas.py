@@ -34,5 +34,5 @@ class ChangePasswordRequest(BaseModel):
     new_password: str
 
 class CreateAccessToken(BaseModel):
-    token: str
-    created_by: str
+    access_token: str
+    username: str

@@ -53,7 +53,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
             raise credentials_exception
 
         # Check token
-        token = await tokens_collection.find_one({"access_token": credentials.credentials})
+        token = await tokens_collection.find_one({"access_token": credentials.credentials, "username": username})
         if not token:
             raise credentials_exception
 
@@ -83,13 +83,26 @@ async def check_permanent_token(
         headers={"WWW-Authenticate": "Bearer"},
     )
 
-    # Truy vấn MongoDB
-    db_token = await permanent_tokens_collection.find_one({"token": credentials.credentials})
-    
-    if db_token is None:
+    try: 
+        payload = jwt.decode(credentials.credentials, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
+        username: str = payload.get("sub")
+        
+        if not username:
+            raise credentials_exception
+        
+        user = await users_collection.find_one({"username": username})
+        if not user:
+            raise credentials_exception
+        
+        token = await permanent_tokens_collection.find_one({"access_token": credentials.credentials, "username": username})
+        if not token:
+            raise credentials_exception
+        
+        
+    except JWTError:
         raise credentials_exception
-
-    return db_token
+        
+    return user
 
 
 def create_permanent_jwt(data: dict):

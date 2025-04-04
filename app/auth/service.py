@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from auth import models
-from datetime import datetime
+from datetime import datetime, timezone
 from auth import schemas
 from auth.utils import (
     create_access_token, check_auth_admin, pwd_context, oauth2_scheme, security, get_current_user
@@ -9,25 +9,18 @@ from fastapi import HTTPException, status
 from database import tokens_collection, users_collection
 
 
-def add_token(db: Session, username: str, access_token: str, expired_at: datetime):
-    db_token = models.Token(access_token=access_token,
-                            username=username, expired_at=expired_at)
-    db.add(db_token)
-    db.commit()
-    db.refresh(db_token)
-    return db_token
-
-
 async def update_token(username: str, access_token: str, expired_at: datetime):
+    token_data = models.TokenDB(
+        username=username,
+        access_token=access_token,
+        expired_at=expired_at
+    ).model_dump(by_alias=True)
+
     await tokens_collection.update_one(
         {"username": username},
-        {"$set": {
-            "access_token": access_token,
-            "expired_at": expired_at
-        }},
-        upsert=True  # Nếu chưa có token thì tạo mới
+        {"$set": token_data},
+        upsert=True  # create if not token in mongodb
     )
-
 
 async def get_token_by_user_id(username: str):
     return await tokens_collection.find_one({"username": username})
@@ -58,25 +51,21 @@ async def login_for_access_token(username: str, password: str):
 
     # check token expired
     token = await get_token_by_user_id(username)
-    
-    if token and token["expired_at"] >= datetime.utcnow():
+    # print(token['expired_at'])  
+    expired_at = token["expired_at"]
+    if isinstance(expired_at, str):  # Nếu expired_at là chuỗi, chuyển về datetime
+        expired_at = datetime.fromisoformat(expired_at)
+
+    # Chuyển về UTC nếu chưa có timezone
+    if expired_at.tzinfo is None:
+        expired_at = expired_at.replace(tzinfo=timezone.utc)
+
+    if token and expired_at >= datetime.now(timezone.utc):
         access_token = token["access_token"]
     else:
         access_token, to_encode = await create_access_token(data={"sub": username})
         expiration_date = datetime.fromtimestamp(to_encode.get("exp"))
 
-        if token:
-            # Update token
-            await tokens_collection.update_one(
-                {"username": username},
-                {"$set": {"access_token": access_token, "expired_at": expiration_date}}
-            )
-        else:
-            # Add new token
-            await tokens_collection.insert_one({
-                "username": username,
-                "access_token": access_token,
-                "expired_at": expiration_date
-            })
+        await update_token(username, access_token, expiration_date)
 
     return {"access_token": access_token, "token_type": "bearer"}

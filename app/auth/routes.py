@@ -4,21 +4,22 @@ from typing import Union, Annotated
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from database import get_db
 from auth.utils import (
-    create_access_token, check_auth_admin, pwd_context, oauth2_scheme, security, get_current_user, create_permanent_jwt
-) 
+    create_access_token, check_auth_admin, pwd_context, oauth2_scheme, security, get_current_user, create_permanent_jwt, check_permanent_token
+)
 from auth.service import login_for_access_token
 import auth.schemas as schemas
 from auth import models
 from datetime import datetime
 from auth.service import update_token
 from database import users_collection, permanent_tokens_collection
+
 auth = APIRouter()
 
 
 @auth.post("/login", response_model=schemas.Token, status_code=status.HTTP_200_OK)
 async def access_token(form_data: OAuth2PasswordRequestForm = Depends()):
     output = await login_for_access_token(form_data.username, form_data.password)
-    
+
     if not output:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -28,13 +29,13 @@ async def access_token(form_data: OAuth2PasswordRequestForm = Depends()):
 
     return output
 
-@auth.post('/change_password')
-async def change_password(data: schemas.ChangePasswordRequest, check=Depends(check_auth_admin)):
-    # Find user in MongoDB
-    user = await users_collection.find_one({"username": data.username})
 
-    if not user:
-        raise HTTPException(status_code=404, detail="User not found")
+@auth.post('/change_password')
+async def change_password(data: schemas.ChangePasswordRequest, user=Depends(get_current_user)):
+
+    if user["username"] != data.username:
+        raise HTTPException(
+            status_code=403, detail="You can only change your own password")
 
     # Check
     if not pwd_context.verify(data.old_password, user["hashed_password"]):
@@ -59,11 +60,15 @@ async def change_password(data: schemas.ChangePasswordRequest, check=Depends(che
 
     return {"message": "Password updated successfully"}
 
+
 @auth.post('/create_access_token', status_code=status.HTTP_201_CREATED, response_model=schemas.CreateAccessToken)
-async def create_at(check=Depends(check_auth_admin)):
-    admin_username = check.get("username")
+async def create_at(user=Depends(check_auth_admin)):
+    admin_username = user.get("username")
     new_token = create_permanent_jwt({"sub": admin_username})
     # Lưu token vào MongoDB
-    token_doc = {"token": new_token, "created_by": admin_username}
-    await permanent_tokens_collection.insert_one(token_doc)
-    return {"token": new_token, "created_by": admin_username}
+    token_doc = models.PermanentTokenDB(
+        access_token=new_token,
+        username=admin_username
+    )
+    await permanent_tokens_collection.insert_one(token_doc.model_dump())
+    return {"access_token": new_token, "username": admin_username}

@@ -7,7 +7,7 @@ from configs import configs
 from auth import models
 from database import users_collection, tokens_collection
 from auth.routes import auth
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 import warnings
@@ -82,8 +82,6 @@ async def create_superuser(username=None, password=None, is_active=True, is_admi
     else:
         print(f"✅ Superuser '{username}' already exists in MongoDB!")
 
-
-
 @app.on_event("startup")
 async def startup_event():
     await create_superuser(
@@ -92,14 +90,6 @@ async def startup_event():
         is_active=configs.toml_settings['superuser']['is_activate'],
         is_admin=configs.toml_settings['superuser']['is_admin'],
         user_id=configs.toml_settings['superuser']['id']
-    )
-
-    await create_superuser(
-        username=configs.toml_settings['superuser_api']['username'],
-        password=configs.toml_settings['superuser_api']['password'],
-        is_active=configs.toml_settings['superuser_api']['is_activate'],
-        is_admin=configs.toml_settings['superuser_api']['is_admin'],
-        user_id=configs.toml_settings['superuser_api']['id'],
     )
 
     # init session
@@ -116,3 +106,7 @@ async def app_base_exception_handler(request: Request, exc: AppBaseException):
         status_code=exc.status_code,
         content={"error_code": exc.error_code, "detail": exc.detail}
     )
+
+@app.get('/', status_code=status.HTTP_200_OK)
+async def home():
+    return {"message": "Server is running!"}
