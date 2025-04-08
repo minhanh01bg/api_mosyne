@@ -86,18 +86,18 @@ async def check_permanent_token(
     try: 
         payload = jwt.decode(credentials.credentials, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
         username: str = payload.get("sub")
-        
-        if not username:
+        created_time: str = payload.get("created_time")
+        if not username or not created_time:
             raise credentials_exception
         
         user = await users_collection.find_one({"username": username})
         if not user:
             raise credentials_exception
         
-        token = await permanent_tokens_collection.find_one({"access_token": credentials.credentials, "username": username})
+        format_time = datetime.fromisoformat(created_time)
+        token = await permanent_tokens_collection.find_one({"access_token": credentials.credentials, "username": username, "created_time": format_time})
         if not token:
             raise credentials_exception
-        
         
     except JWTError:
         raise credentials_exception

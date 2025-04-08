@@ -16,9 +16,9 @@ warnings.filterwarnings('ignore')
 from modules.background.routes import background
 from modules.text_to_image.routes import text2imge
 from modules.fill_anything.routes import fillAnything
-
+from auth import models
 # models.Base.metadata.create_all(bind=engine)
-
+from bson import ObjectId
 app = FastAPI()
 
 
@@ -40,56 +40,60 @@ app.include_router(fillAnything, prefix=configs.ROUTER, tags=['Fill anything'])
 app.include_router(auth, prefix=configs.ROUTER, tags=['Auth'])
 
 
-async def create_superuser(username=None, password=None, is_active=True, is_admin=True, user_id=None):
+async def create_superuser(
+    username: str,
+    password: str,
+    is_superadmin: bool = True,
+    is_admin: bool = True,
+    is_user: bool = True,
+):
     """
-    Create superuser if user not exist.
+    Tạo một superuser nếu chưa tồn tại.
     """
 
-    username = username
-    password = password
-    is_active = is_active
-    is_admin = is_admin
-    user_id = user_id
+    # Kiểm tra nếu user đã tồn tại
+    existing_user = await users_collection.find_one({"username": username})
+
+    if existing_user:
+        print(f"✅ Superuser '{username}' already exists in MongoDB!")
+        return
 
     # Hash password
     hashed_password = pwd_context.hash(password)
 
-    existing_user = await users_collection.find_one({"username": username})
+    # Tạo user theo model UserDB
+    superuser_data = models.UserDB(
+        id=str(ObjectId()),
+        username=username,
+        hashed_password=hashed_password,
+        is_superadmin=is_superadmin,
+        is_admin=is_admin,
+        is_user=is_user,
+        created_time=datetime.utcnow(),
+        updated_time=datetime.utcnow(),
+    ).model_dump(by_alias=True, exclude={"id"})
 
-    if existing_user is None:
-        mongo_user = {
-            "_id": user_id,
-            "username": username,
-            "hashed_password": hashed_password,
-            "is_active": is_active,
-            "is_admin": is_admin,
-            "created_time": datetime.utcnow(),
-            "updated_time": datetime.utcnow(),
-        }
-        await users_collection.insert_one(mongo_user)
-        print(f"✅ Superuser '{username}' created in MongoDB!")
-        # Create token
-        access_token, to_encode = await create_access_token(data={"sub": username})
-        expired_at = datetime.fromtimestamp(to_encode.get("exp"))
+    await users_collection.insert_one(superuser_data)
+    print(f"✅ Superuser '{username}' created in MongoDB!")
 
-        # Save token MongoDB
-        await tokens_collection.insert_one({
-            # "_id": user_id,
-            "access_token": access_token,
-            "username": username,
-            "expired_at": expired_at
-        })
-    else:
-        print(f"✅ Superuser '{username}' already exists in MongoDB!")
+    # Tạo access token mới
+    access_token, to_encode = await create_access_token(data={"sub": username})
+    expired_at = datetime.fromtimestamp(to_encode.get("exp"))
+
+    # Lưu token vào database theo model TokenDB
+    token_data = models.TokenDB(
+        username=username,
+        access_token=access_token,
+        expired_at=expired_at
+    ).model_dump(by_alias=True)
+
+    await tokens_collection.insert_one(token_data)
 
 @app.on_event("startup")
 async def startup_event():
     await create_superuser(
         username=configs.toml_settings['superuser']['username'],
         password=configs.toml_settings['superuser']['password'],
-        is_active=configs.toml_settings['superuser']['is_activate'],
-        is_admin=configs.toml_settings['superuser']['is_admin'],
-        user_id=configs.toml_settings['superuser']['id']
     )
 
     # init session

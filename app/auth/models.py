@@ -12,7 +12,7 @@ class UserCreate(UserBase):
 
 
 class UserDB(UserBase):
-    id: str
+    id: str  # Chuyển từ ObjectId về string
     hashed_password: str
     is_superadmin: bool = False
     is_admin: bool = False
@@ -21,7 +21,7 @@ class UserDB(UserBase):
     updated_time: datetime
 
     class Config:
-        from_attributes = True  # 
+        from_attributes = True  # Hỗ trợ chuyển từ dict/database model
 
 class TokenBase(BaseModel):
     username: str
@@ -33,10 +33,14 @@ class TokenDB(TokenBase):
     class Config:
         from_attributes = True
 
-class PermanentTokenDB(BaseModel):
-    access_token: str
+class PermanentTokenBase(BaseModel):
     username: str
-    created_time: datetime = datetime.utcnow()
+    access_token: str
+    
+    
+
+class PermanentTokenDB(PermanentTokenBase):
+    created_time: datetime = Field(default_factory=datetime.utcnow)
     
     class Config:
         from_attributes = True

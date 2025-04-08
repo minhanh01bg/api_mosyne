@@ -31,20 +31,24 @@ async def access_token(form_data: OAuth2PasswordRequestForm = Depends()):
 
 
 @auth.post('/change_password')
-async def change_password(data: schemas.ChangePasswordRequest, user=Depends(get_current_user)):
+async def change_password(
+    data: schemas.ChangePasswordRequest,
+    # user=Depends(get_current_user),
+    user: models.UserDB = Depends(get_current_user),
+):
 
     if user["username"] != data.username:
         raise HTTPException(
             status_code=403, detail="You can only change your own password")
 
-    # Check
+    # check old password
     if not pwd_context.verify(data.old_password, user["hashed_password"]):
         raise HTTPException(status_code=400, detail="Incorrect old password")
 
-    # (hash)
+    # Hash password
     hashed_new_password = pwd_context.hash(data.new_password)
     await users_collection.update_one(
-        {"username": data.username},
+        {"username": user["username"]},
         {"$set": {
             "hashed_password": hashed_new_password,
             "updated_time": datetime.utcnow()
@@ -55,7 +59,6 @@ async def change_password(data: schemas.ChangePasswordRequest, user=Depends(get_
     new_token, to_encode = await create_access_token(data={"sub": user["username"]})
     expired_at = datetime.fromtimestamp(to_encode.get("exp"))
 
-    # Update token in MongoDB
     await update_token(user["username"], new_token, expired_at)
 
     return {"message": "Password updated successfully"}
@@ -64,11 +67,17 @@ async def change_password(data: schemas.ChangePasswordRequest, user=Depends(get_
 @auth.post('/create_access_token', status_code=status.HTTP_201_CREATED, response_model=schemas.CreateAccessToken)
 async def create_at(user=Depends(check_auth_admin)):
     admin_username = user.get("username")
-    new_token = create_permanent_jwt({"sub": admin_username})
+    time = datetime.utcnow()
+    new_token = create_permanent_jwt({"sub": admin_username,"created_time": f"{time}"})
     # Lưu token vào MongoDB
     token_doc = models.PermanentTokenDB(
         access_token=new_token,
-        username=admin_username
+        username=admin_username,
+        created_time=time,
     )
     await permanent_tokens_collection.insert_one(token_doc.model_dump())
     return {"access_token": new_token, "username": admin_username}
+
+@auth.post('/test_token', status_code=status.HTTP_200_OK)
+async def test_token(user=Depends(check_permanent_token)):
+    return {"message": "Token is valid"}
