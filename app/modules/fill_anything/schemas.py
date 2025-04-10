@@ -13,3 +13,4 @@ class FillAnythingSchemas(BaseModel):
     sliderValue: float
     prompt: str
     image: str
+    user_id: str

@@ -78,6 +78,6 @@ async def create_at(user=Depends(check_auth_admin)):
     await permanent_tokens_collection.insert_one(token_doc.model_dump())
     return {"access_token": new_token, "username": admin_username}
 
-@auth.post('/test_token', status_code=status.HTTP_200_OK)
+@auth.get('/test_token', status_code=status.HTTP_200_OK)
 async def test_token(user=Depends(check_permanent_token)):
     return {"message": "Token is valid"}

@@ -66,37 +66,5 @@ def pil_to_base64(pil_img, format='PNG'):
     img_str = base64.b64encode(buffered.getvalue()).decode('utf-8')
     return img_str
 
-from urllib.parse import urlparse
-
-def get_url_image(image_url: str):
-    """
-    :param image_url:
-    http://localhost:7000/app/alembic/example.png
-    return: app/alembic/example.png
-    """
-    image_ = urlparse(image_url)
-    image = image_.path
-    image = image[1:]
-    return image
-
-def extract_assistant_response(text):
-    match = re.search(
-    r"<\|start_header_id\|>assistant<\|end_header_id\|>\n\n(.*?)(?:<\|eot_id\|>|$)", text, re.DOTALL
-)
-    if match:
-        return match.group(1).strip()  # get content of assistant
-    return None
-
-async def image_text_2text(base64_image: str):
-    configs.logger.info('Create text from image and text')
-    payload_imgtext2img = {"prompt": configs.PROMPT_CONFIG_IMAGE_TEXT_2IMAGE,
-                           "source": base64_image}
-    imgtxt2image_response = await call_api(configs.API_KEY_EDUPROMPT, configs.API_URL_IMAGETEXT2CAPTION_LLAMA_VISION, payload=payload_imgtext2img)
-    output_it2txt = imgtxt2image_response.get('output')
-    it2text = output_it2txt.get('text')
-    # print(f"Log image to caption: {it2text}")
-    it2text = extract_assistant_response(it2text)
-    return it2text
-
 def generate_seed():
     return random.randint(0, 10**18 - 1)

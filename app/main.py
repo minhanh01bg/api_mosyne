@@ -1,3 +1,10 @@
+from bson import ObjectId
+from modules.upscale.routes import upscale_router
+from modules.fill_anything.routes import fillAnything
+from modules.text_to_image.routes import text2imge
+from modules.background.routes import background
+from modules.remove_anything.routes import remove_anything_router
+
 from exceptions import AppBaseException
 from modules.utils import init_session, close_session
 from datetime import datetime
@@ -13,12 +20,7 @@ from fastapi.staticfiles import StaticFiles
 import warnings
 warnings.filterwarnings('ignore')
 
-from modules.background.routes import background
-from modules.text_to_image.routes import text2imge
-from modules.fill_anything.routes import fillAnything
-from auth import models
-# models.Base.metadata.create_all(bind=engine)
-from bson import ObjectId
+
 app = FastAPI()
 
 
@@ -33,8 +35,11 @@ app.add_middleware(
 )
 
 app.mount(f"/alembic", StaticFiles(directory="alembic"), name="alembic")
-app.include_router(text2imge,prefix=configs.ROUTER,
-                   tags=['Text to image'])
+
+app.include_router(remove_anything_router,
+                   prefix=configs.ROUTER, tags=['Remove anything'])
+app.include_router(upscale_router, prefix=configs.ROUTER, tags=['Upscale'])
+app.include_router(text2imge, prefix=configs.ROUTER, tags=['Text to image'])
 app.include_router(background, prefix=configs.ROUTER, tags=['Background'])
 app.include_router(fillAnything, prefix=configs.ROUTER, tags=['Fill anything'])
 app.include_router(auth, prefix=configs.ROUTER, tags=['Auth'])
@@ -89,6 +94,7 @@ async def create_superuser(
 
     await tokens_collection.insert_one(token_data)
 
+
 @app.on_event("startup")
 async def startup_event():
     await create_superuser(
@@ -104,12 +110,14 @@ async def startup_event():
 async def shutdown_event():
     await close_session()
 
+
 @app.exception_handler(AppBaseException)
 async def app_base_exception_handler(request: Request, exc: AppBaseException):
     return JSONResponse(
         status_code=exc.status_code,
         content={"error_code": exc.error_code, "detail": exc.detail}
     )
+
 
 @app.get('/', status_code=status.HTTP_200_OK)
 async def home():
