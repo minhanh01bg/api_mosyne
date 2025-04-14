@@ -1,6 +1,7 @@
 from modules.upscale import schemas
 from modules.utils import call_api
 from configs import configs
+from fastapi import HTTPException
 
 async def upscale_image_service(data: schemas.UpscaleImage):
     print(data)
@@ -13,6 +14,6 @@ async def upscale_image_service(data: schemas.UpscaleImage):
     output = await call_api(api_key=configs.API_KEY_VMH,url=configs.API_URL_UPSCALE_IMAGE, payload=payload)
 
     if "output" not in output:
-        return output
+        raise HTTPException(detail="Upscale image failed", status_code=500)
     
     return output["output"]["image"]
