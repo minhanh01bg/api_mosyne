@@ -11,6 +11,6 @@ class BlendImage(BaseModel):
 
 class UpscaleImage(BaseModel):
     image: str
-    upscale_by: int
+    # upscale_by: int
     user_id: str
 

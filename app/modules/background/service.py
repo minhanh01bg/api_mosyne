@@ -12,7 +12,7 @@ async def remove_background_service(data: schemas.RemoveBackground):
     payload = {"image_url": data.image, "user_id": data.user_id}
     output = await call_api(configs.API_KEY_MOSYNE, configs.API_URL_REMOVE_BACKGROUND, payload=payload)
     if "output" not in output:
-        raise HTTPException(detail="Remove background failed", status_code=500)
+        raise HTTPException(detail="Remove background failed", status_code=400)
     return output['output']['image']
 
 
@@ -25,7 +25,8 @@ async def replace_background_prompt_service(data: schemas.ReplaceBackgroundPromp
     }
     output = await call_api(api_key=configs.API_KEY_HIEUVM, url=configs.API_URL_REPLACE_BACKGROUND_PROMPT, payload=payload)
     if "output" not in output:
-        raise HTTPException(detail="Replace background from prompt failed", status_code=500)
+        raise HTTPException(
+            detail="Replace background from prompt failed", status_code=400)
     return output['output']['image']
 
 
@@ -40,7 +41,8 @@ async def replace_background_image_service(data: schemas.ReplaceBackgroundImage)
     output = await call_api(api_key=configs.API_KEY_HIEUVM, url=configs.API_URL_REPLACE_BACKGROUND_IMAGE, payload=payload)
 
     if "output" not in output:
-        raise HTTPException(detail="Replace background from image failed", status_code=500)
+        raise HTTPException(
+            detail="Replace background from image failed", status_code=400)
     return output['output']['image']
 
 
@@ -56,7 +58,7 @@ async def extend_image(data: schemas.ExtendImage):
 
     output = await call_api(api_key=configs.API_KEY_MOSYNE, url=configs.API_URL_EXTEND_IMAGE, payload=payload)
     if "output" not in output:
-        raise HTTPException(detail="Extend image failed", status_code=500)
+        raise HTTPException(detail="Extend image failed", status_code=400)
     return output['output']['image']
 
 
