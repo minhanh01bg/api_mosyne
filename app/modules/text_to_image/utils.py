@@ -3,16 +3,21 @@ from configs import configs
 from pydantic import BaseModel
 from typing import Optional
 from pydantic import Field
+from modules.text_to_image.config import settings
+from fastapi import HTTPException
+import json
 
 llm = ChatOpenAI(
     model="gpt-4o-mini",
     temperature=0, api_key=configs.OPENAI_API_KEY
 )
 
+
 class DataPrompt(BaseModel):
     """Extracted prompt."""
     prompt: Optional[str] = Field(
         default=None, description="Prompt from the text")
+
 
 def enhance_message(prompt):
     system_prompt = (
@@ -30,3 +35,10 @@ def enhance_message(prompt):
     ai_msg = llm_with_structured_output.invoke(messages)
     # print(ai_msg)
     return ai_msg.prompt
+
+
+def get_prompt_payload(prompt: str, number_image: int = 1):
+    data = json.loads(settings.prompt_text)
+    data['6']['inputs']['text'] = prompt
+    data['5']['inputs']['batch_size'] = number_image
+    return data
