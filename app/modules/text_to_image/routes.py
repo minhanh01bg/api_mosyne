@@ -13,7 +13,7 @@ async def text_to_image(
     image = await service.text_to_image_service(data)
     return {"image": image}
 
-@text2imge.post('/generate_image', status_code=status.HTTP_201_CREATED,)
+@text2imge.post('/generate_image', status_code=status.HTTP_201_CREATED, response_model=schemas.GenerateImageReponse)
 async def generate_image(
     data: schemas.Generate_image,
     # check = Depends(check_permanent_token)
