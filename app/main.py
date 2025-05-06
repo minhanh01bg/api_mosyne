@@ -4,6 +4,7 @@ from modules.fill_anything.routes import fillAnything
 from modules.text_to_image.routes import text2imge
 from modules.background.routes import background
 from modules.remove_anything.routes import remove_anything_router
+from modules.status.routes import status_router
 
 from exceptions import AppBaseException
 from modules.utils import init_session, close_session
@@ -43,7 +44,7 @@ app.include_router(text2imge, prefix=configs.ROUTER, tags=['Text to image'])
 app.include_router(background, prefix=configs.ROUTER, tags=['Background'])
 app.include_router(fillAnything, prefix=configs.ROUTER, tags=['Fill anything'])
 app.include_router(auth, prefix=configs.ROUTER, tags=['Auth'])
-
+app.include_router(status_router, prefix=configs.ROUTER, tags=['Status'])
 
 async def create_superuser(
     username: str,

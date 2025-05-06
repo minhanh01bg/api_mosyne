@@ -56,14 +56,18 @@ class Config:
 
     # remove background
     API_URL_REMOVE_BACKGROUND = toml_settings['runpod']['API_URL_REMOVE_BACKGROUND']
-
+    API_URL_REMOVE_BACKGROUND_STATUS = toml_settings['runpod']['API_URL_REMOVE_BACKGROUND_STATUS']
+    
     # account VMH
     API_KEY_VMH = toml_settings['runpod']['API_KEY_VMH']
     API_URL_ITT = toml_settings['runpod']['API_URL_ITT']
 
-    # replace background
+    # replace background prompt
     API_URL_REPLACE_BACKGROUND_PROMPT = toml_settings['runpod']['API_URL_REPLACE_BACKGROUND_PROMPT']
+    API_URL_REPLACE_BACKGROUND_PROMPT_STATUS = toml_settings['runpod']['API_URL_REPLACE_BACKGROUND_PROMPT_STATUS']
+    # replace background image
     API_URL_REPLACE_BACKGROUND_IMAGE = toml_settings['runpod']['API_URL_REPLACE_BACKGROUND_IMAGE']
+    API_URL_REPLACE_BACKGROUND_IMAGE_STATUS = toml_settings['runpod']['API_URL_REPLACE_BACKGROUND_IMAGE_STATUS']
     # extend image
     API_URL_EXTEND_IMAGE = toml_settings['runpod']['API_URL_EXTEND_IMAGE']
     # fill anything

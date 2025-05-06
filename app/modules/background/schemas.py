@@ -32,3 +32,4 @@ class ExtendImage(BaseModel):
 class RemoveBackgroundV2(BaseModel):
     source: str
     mask: List[str]
+

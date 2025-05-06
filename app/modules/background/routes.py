@@ -10,17 +10,16 @@ async def remove_background(
     data: schemas.RemoveBackground,
     check = Depends(check_permanent_token)
 ):
-    image = await service.remove_background_service(data)
-    return {"image": image}
-
+    output = await service.remove_background_service(data)
+    return output
 
 @background.post('/replace_background_prompt', status_code=status.HTTP_200_OK)
 async def replace_background_prompt(
     data: schemas.ReplaceBackgroundPrompt,
     check = Depends(check_permanent_token)
 ):
-    image = await service.replace_background_prompt_service(data)
-    return {"image": image}
+    output = await service.replace_background_prompt_service(data)
+    return  output
 
 
 @background.post('/replace_background_image', status_code=status.HTTP_200_OK)
@@ -28,8 +27,8 @@ async def replace_background_image(
     data: schemas.ReplaceBackgroundImage,
     check = Depends(check_permanent_token)
 ):
-    image = await service.replace_background_image_service(data)
-    return {"image": image}
+    output = await service.replace_background_image_service(data)
+    return output
 
 
 @background.post('/extend_image', status_code=status.HTTP_200_OK)

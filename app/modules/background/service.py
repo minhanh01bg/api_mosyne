@@ -8,12 +8,13 @@ from modules.background.utils import remove_bg
 
 async def remove_background_service(data: schemas.RemoveBackground):
     configs.logger.info("Mosyne: remove background")
-
+    print(data)
     payload = {"image_url": data.image, "user_id": data.user_id}
     output = await call_api(configs.API_KEY_MOSYNE, configs.API_URL_REMOVE_BACKGROUND, payload=payload)
-    if "output" not in output:
+
+    if output.get("status") == "FAILED":
         raise HTTPException(detail="Remove background failed", status_code=400)
-    return output['output']['image']
+    return output
 
 
 async def replace_background_prompt_service(data: schemas.ReplaceBackgroundPrompt):
@@ -24,10 +25,9 @@ async def replace_background_prompt_service(data: schemas.ReplaceBackgroundPromp
         "user_id": data.user_id,
     }
     output = await call_api(api_key=configs.API_KEY_HIEUVM, url=configs.API_URL_REPLACE_BACKGROUND_PROMPT, payload=payload)
-    if "output" not in output:
-        raise HTTPException(
-            detail="Replace background from prompt failed", status_code=400)
-    return output['output']['image']
+    if output.get("status") == "FAILED":
+        raise HTTPException(detail="Replace background from prompt failed", status_code=400)
+    return output
 
 
 async def replace_background_image_service(data: schemas.ReplaceBackgroundImage):
@@ -40,10 +40,9 @@ async def replace_background_image_service(data: schemas.ReplaceBackgroundImage)
 
     output = await call_api(api_key=configs.API_KEY_HIEUVM, url=configs.API_URL_REPLACE_BACKGROUND_IMAGE, payload=payload)
 
-    if "output" not in output:
-        raise HTTPException(
-            detail="Replace background from image failed", status_code=400)
-    return output['output']['image']
+    if output.get("status") == "FAILED":
+        raise HTTPException(detail="Replace background from image failed", status_code=400)
+    return output
 
 
 async def extend_image(data: schemas.ExtendImage):
