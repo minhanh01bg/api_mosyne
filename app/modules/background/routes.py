@@ -18,6 +18,7 @@ async def replace_background_prompt(
     data: schemas.ReplaceBackgroundPrompt,
     check = Depends(check_permanent_token)
 ):
+    print(data)
     output = await service.replace_background_prompt_service(data)
     return  output
 

@@ -5,7 +5,7 @@ from configs import configs
 
 
 async def status_service(data: schemas.Status):
-    configs.logger.info("Mosyne: remove background status")
+    configs.logger.info(f"Mosyne: {data.type} status")
     api_url = configs.API_URL_REMOVE_BACKGROUND_STATUS
     api_key = configs.API_KEY_HIEUVM
     if data.type == "remove_background":
