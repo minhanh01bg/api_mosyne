@@ -24,7 +24,7 @@ async def replace_background_prompt_service(data: schemas.ReplaceBackgroundPromp
         "prompt": data.prompt,
         "user_id": data.user_id,
     }
-    output = await call_api(api_key=configs.API_KEY_HIEUVM, url=configs.API_URL_REPLACE_BACKGROUND_PROMPT, payload=payload)
+    output = await call_api(api_key=configs.API_KEY_MOSYNE, url=configs.API_URL_REPLACE_BACKGROUND_PROMPT, payload=payload)
     if output.get("status") == "FAILED":
         raise HTTPException(detail="Replace background from prompt failed", status_code=400)
     return output
