@@ -17,7 +17,7 @@ async def status_service(data: schemas.Status):
         api_url = configs.API_URL_EXTEND_IMAGE_STATUS
     elif data.type == "replace_background_prompt":
         api_url = configs.API_URL_REPLACE_BACKGROUND_PROMPT_STATUS
-        api_key = configs.API_KEY_HIEUVM
+        api_key = configs.API_KEY_MOSYNE
     elif data.type == "replace_background_image":
         api_url = configs.API_URL_REPLACE_BACKGROUND_IMAGE_STATUS
         api_key = configs.API_KEY_HIEUVM
