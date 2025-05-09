@@ -73,6 +73,9 @@ class Config:
     # fill anything
     API_URL_FILL_ANYTHING = toml_settings['runpod']['API_URL_FILL_ANYTHING']
     
+    # remove anything
+    API_URL_REMOVE_ANYTHING = toml_settings['runpod']['API_URL_REMOVE_ANYTHING']
+    API_URL_REMOVE_ANYTHING_STATUS = toml_settings['runpod']['API_URL_REMOVE_ANYTHING_STATUS']
     # upscale image
     API_URL_UPSCALE_IMAGE = toml_settings['runpod']['API_URL_UPSCALE_IMAGE']
     
