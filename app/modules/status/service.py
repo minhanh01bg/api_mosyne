@@ -23,6 +23,10 @@ async def status_service(data: schemas.Status):
         api_key = configs.API_KEY_HIEUVM
     elif data.type == "text_to_image":
         api_url = configs.API_URL_TEXT2IMAGE_STATUS
+
+    elif data.type == "remove_anything":
+        api_url = configs.API_URL_REMOVE_ANYTHING_STATUS
+        api_key = configs.API_KEY_MOSYNE
     else:
         raise HTTPException(detail="Invalid type", status_code=400)
     

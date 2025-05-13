@@ -3,6 +3,7 @@ from auth.utils import check_permanent_token
 from modules.remove_anything import schemas
 from modules.remove_anything.service import remove_anything_service
 remove_anything_router = APIRouter()
+
 @remove_anything_router.post('/remove_anything', status_code=status.HTTP_200_OK)
 async def remove_anything(
     data: schemas.RemoveAnythingRequest,
