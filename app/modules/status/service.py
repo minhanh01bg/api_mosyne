@@ -11,10 +11,9 @@ async def status_service(data: schemas.Status):
     if data.type == "remove_background":
         api_url = configs.API_URL_REMOVE_BACKGROUND_STATUS
         api_key = configs.API_KEY_MOSYNE
-    elif data.type == "inpainting":
-        api_url = configs.API_
     elif data.type == "extend_image":
         api_url = configs.API_URL_EXTEND_IMAGE_STATUS
+        api_key = configs.API_KEY_MOSYNE
     elif data.type == "replace_background_prompt":
         api_url = configs.API_URL_REPLACE_BACKGROUND_PROMPT_STATUS
         api_key = configs.API_KEY_MOSYNE
@@ -22,8 +21,8 @@ async def status_service(data: schemas.Status):
         api_url = configs.API_URL_REPLACE_BACKGROUND_IMAGE_STATUS
         api_key = configs.API_KEY_HIEUVM
     elif data.type == "text_to_image":
-        api_url = configs.API_URL_TEXT2IMAGE_STATUS
-
+        api_url = configs.API_URL_TEXT2IMAGE_REALISTIC_VISION_STATUS
+        api_key = configs.API_KEY_MOSYNE
     elif data.type == "remove_anything":
         api_url = configs.API_URL_REMOVE_ANYTHING_STATUS
         api_key = configs.API_KEY_MOSYNE

@@ -45,6 +45,9 @@ class Config:
 
     API_URL_TEXT2IMAGE_REALISTIC_VISION = toml_settings[
         'runpod']['API_URL_TEXT2IMAGE_REALISTIC_VISION']
+    API_URL_TEXT2IMAGE_REALISTIC_VISION_STATUS = toml_settings[
+        'runpod']['API_URL_TEXT2IMAGE_REALISTIC_VISION_STATUS']
+    
     API_URL_TEXT2IMAGE_PONY = toml_settings['runpod']['API_URL_TEXT2IMAGE_PONY']
 
     # models
@@ -70,6 +73,7 @@ class Config:
     API_URL_REPLACE_BACKGROUND_IMAGE_STATUS = toml_settings['runpod']['API_URL_REPLACE_BACKGROUND_IMAGE_STATUS']
     # extend image
     API_URL_EXTEND_IMAGE = toml_settings['runpod']['API_URL_EXTEND_IMAGE']
+    API_URL_EXTEND_IMAGE_STATUS = toml_settings['runpod']['API_URL_EXTEND_IMAGE_STATUS']
     # fill anything
     API_URL_FILL_ANYTHING = toml_settings['runpod']['API_URL_FILL_ANYTHING']
     
