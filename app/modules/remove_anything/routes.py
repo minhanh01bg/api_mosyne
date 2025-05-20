@@ -12,11 +12,11 @@ async def remove_anything(
     """
     Remove anything from image
     """
-    try:
-        output = remove_anything_service(data)
-        return output
-    except HTTPException as e:
-        raise HTTPException(status_code=e.status_code, detail=e.detail)
-    except Exception as e:
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Internal server error")
+    # try:
+    output = await remove_anything_service(data)
+    return output
+    # except HTTPException as e:
+    #     raise HTTPException(status_code=e.status_code, detail=e.detail)
+    # except Exception as e:
+    #     raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Internal server error")
     

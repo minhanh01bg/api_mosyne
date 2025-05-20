@@ -3,7 +3,7 @@ from configs import configs
 from modules.remove_anything import schemas
 from fastapi import HTTPException
 
-def remove_anything_service(data: schemas.RemoveAnythingRequest):
+async def remove_anything_service(data: schemas.RemoveAnythingRequest):
     configs.logger.info("Remove anything")
     payload = {
         "masks": data.masks,
@@ -11,7 +11,9 @@ def remove_anything_service(data: schemas.RemoveAnythingRequest):
         "user_id": data.user_id,
         "sliderValue": data.sliderValue
     }
-    output = call_api(configs.API_KEY_MOSYNE, configs.API_URL_REMOVE_ANYTHING, payload=payload)
+    payload = data.dict()
+    payload["image_url"] = payload.pop("image")
+    output = await call_api(configs.API_KEY_MOSYNE, configs.API_URL_REMOVE_ANYTHING, payload)
     if output.get("status") == "FAILED":
         raise HTTPException(detail="Remove anything failed", status_code=400)
     return output
