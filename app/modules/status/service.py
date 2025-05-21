@@ -35,8 +35,6 @@ async def status_service(data: schemas.Status):
     if output.get("status") == "COMPLETED":
         if "output" not in output:
             raise HTTPException(detail="Remove background status failed", status_code=400)
-        if "result_base64" in output['output']:
-            return {"image": output['output']['result_base64'], "status": output['status']}
         if "image" not in output['output']:
             raise HTTPException(detail="Remove background status failed", status_code=400)
         return {"image": output['output']['image'], "status": output['status']}
