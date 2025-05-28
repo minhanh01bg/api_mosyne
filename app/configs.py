@@ -82,7 +82,7 @@ class Config:
     API_URL_REMOVE_ANYTHING_STATUS = toml_settings['runpod']['API_URL_REMOVE_ANYTHING_STATUS']
     # upscale image
     API_URL_UPSCALE_IMAGE = toml_settings['runpod']['API_URL_UPSCALE_IMAGE']
-    
+    API_URL_UPSCALE_IMAGE_STATUS = toml_settings['runpod']['API_URL_UPSCALE_IMAGE_STATUS']
     # accounts hieuvm
     API_KEY_HIEUVM = toml_settings['runpod']['API_KEY_HIEUVM']
     # app

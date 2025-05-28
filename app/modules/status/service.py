@@ -26,6 +26,9 @@ async def status_service(data: schemas.Status):
     elif data.type == "remove_anything":
         api_url = configs.API_URL_REMOVE_ANYTHING_STATUS
         api_key = configs.API_KEY_MOSYNE
+    elif data.type == "upscale":
+        api_url = configs.API_URL_UPSCALE_IMAGE_STATUS
+        api_key = configs.API_KEY_VMH
     else:
         raise HTTPException(detail="Invalid type", status_code=400)
     

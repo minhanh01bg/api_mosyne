@@ -13,8 +13,10 @@ async def upscale_image_service(data: schemas.UpscaleImage):
     }
 
     output = await call_api(api_key=configs.API_KEY_VMH, url=configs.API_URL_UPSCALE_IMAGE, payload=payload)
+    if output.get("status") == "FAILED":
+        raise HTTPException(detail="Remove anything failed", status_code=400)
+    return output
+    # if "output" not in output:
+    #     raise HTTPException(detail="Upscale image failed", status_code=400)
 
-    if "output" not in output:
-        raise HTTPException(detail="Upscale image failed", status_code=400)
-
-    return output["output"]["image"]
+    # return output["output"]["image"]
