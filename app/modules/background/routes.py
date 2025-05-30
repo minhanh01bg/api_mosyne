@@ -32,13 +32,13 @@ async def replace_background_image(
     return output
 
 
-@background.post('/extend_image', status_code=status.HTTP_200_OK)
-async def extend_image(
-    data: schemas.ExtendImage,
-    check = Depends(check_permanent_token)
-):
-    output = await service.extend_image(data)
-    return output
+# @background.post('/extend_image', status_code=status.HTTP_200_OK)
+# async def extend_image(
+#     data: schemas.ExtendImage,
+#     check = Depends(check_permanent_token)
+# ):
+#     output = await service.extend_image(data)
+#     return output
 
 
 @background.post('/remove_background_v2', status_code=status.HTTP_200_OK)

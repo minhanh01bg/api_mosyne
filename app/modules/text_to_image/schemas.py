@@ -19,5 +19,5 @@ class Generate_image(BaseModel):
 
 class GenerateImageReponse(BaseModel):
     image_urls: list
-    excution_time: str
     prompt: str
+    excution_time: str

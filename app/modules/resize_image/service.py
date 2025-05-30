@@ -124,8 +124,8 @@ async def resize_image_service(data: schemas.ResizeImageRequest):
     }
     # test_padding_visual(link_1, payload, f"alembic/padding_visual_{data.user_id}.png")
     output = await call_api(api_key=configs.API_KEY_MOSYNE, url=configs.API_URL_EXTEND_IMAGE, payload=payload)
-    if output.get("status") == "FAILED":
-        raise HTTPException(detail="Replace background from image failed", status_code=400)
+    # if output.get("status") == "FAILED":
+    #     raise HTTPException(detail="Replace background from image failed", status_code=400)
     return {
         "image_reset": f"{configs.DOMAIN_LOCAL}/{link_1}",
         "image_zoom": f"{configs.DOMAIN_LOCAL}/{link_2}",

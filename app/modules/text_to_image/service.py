@@ -37,27 +37,4 @@ async def generate_image_service(data: schemas.Generate_image) -> dict:
 
     response = await call_api(configs.API_KEY_EDUPROMPT, configs.API_URL_TEXT2IMAGE_DYNA, payload)
 
-    if response.get("status") != "COMPLETED":
-        raise HTTPException(
-            status_code=400, detail="Error in generating image")
-
-    images = response.get("output", {}).get("images", [])
-    results = []
-    for img in images:
-        file_name = random_filename(user_id="test", extension="png")
-        img_pil = Image.open(io.BytesIO(base64.b64decode(img)))
-        s3_key_folder = (
-            f"workshop"
-        )
-        check, s3_key = s3_client.upload_image(
-            img_pil, file_name, s3_key_folder)
-        if check:
-            results.append(f"{configs.DISTRIBUTION_DOMAIN_NAME}/{s3_key}")
-
-    if not results:
-        raise HTTPException(
-            status_code=400, detail="Error: No image URLs in response")
-
-    _end = time.time() - _start
-    configs.logger.info(f"Generate image - execution time: {_end:.2f}")
-    return {"image_urls": results,"prompt":enhanced_prompt, "excution_time": f"{_end:.2f}s"}
+    return response

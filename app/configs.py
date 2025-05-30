@@ -40,8 +40,7 @@ class Config:
     # eduprompt
     API_KEY_EDUPROMPT = toml_settings['runpod']['API_KEY_EDUPROMPT']
     API_URL_TEXT2IMAGE_DYNA = toml_settings['runpod']['API_URL_TEXT2IMAGE_DYNA']
-    API_URL_IMAGETEXT2CAPTION_LLAMA_VISION = toml_settings[
-        'runpod']['API_URL_IMAGETEXT2CAPTION_LLAMA_VISION']
+    API_URL_TEXT2IMAGE_DYNA_STATUS = toml_settings['runpod']['API_URL_TEXT2IMAGE_DYNA_STATUS']
 
     API_URL_TEXT2IMAGE_REALISTIC_VISION = toml_settings[
         'runpod']['API_URL_TEXT2IMAGE_REALISTIC_VISION']
