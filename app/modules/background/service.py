@@ -56,9 +56,9 @@ async def extend_image(data: schemas.ExtendImage):
     }
 
     output = await call_api(api_key=configs.API_KEY_MOSYNE, url=configs.API_URL_EXTEND_IMAGE, payload=payload)
-    if "output" not in output:
-        raise HTTPException(detail="Extend image failed", status_code=400)
-    return output['output']['image']
+    if output.get("status") == "FAILED":
+        raise HTTPException(detail="Replace background from image failed", status_code=400)
+    return output
 
 
 async def remove_background_v2_service(data: schemas.RemoveBackgroundV2):

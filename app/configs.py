@@ -87,7 +87,7 @@ class Config:
     API_KEY_HIEUVM = toml_settings['runpod']['API_KEY_HIEUVM']
     # app
     DOMAIN = toml_settings['app']['DOMAIN']
-
+    DOMAIN_LOCAL = toml_settings['app']['DOMAIN_LOCAL']
     OPENAI_API_KEY = toml_settings['openai']['OPENAI_API_KEY']
 
     MONGO_URL = toml_settings['mongo']['MONGO_URL']

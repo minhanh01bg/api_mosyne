@@ -37,8 +37,8 @@ async def extend_image(
     data: schemas.ExtendImage,
     check = Depends(check_permanent_token)
 ):
-    image = await service.extend_image(data)
-    return {"image": image}
+    output = await service.extend_image(data)
+    return output
 
 
 @background.post('/remove_background_v2', status_code=status.HTTP_200_OK)

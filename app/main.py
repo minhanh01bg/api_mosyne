@@ -5,6 +5,7 @@ from modules.text_to_image.routes import text2imge
 from modules.background.routes import background
 from modules.remove_anything.routes import remove_anything_router
 from modules.status.routes import status_router
+from modules.resize_image.routes import resize_image_router
 
 from exceptions import AppBaseException
 from modules.utils import init_session, close_session
@@ -37,6 +38,7 @@ app.add_middleware(
 
 app.mount(f"/alembic", StaticFiles(directory="alembic"), name="alembic")
 
+app.include_router(resize_image_router, prefix=configs.ROUTER, tags=['Resize image'])
 app.include_router(remove_anything_router,
                    prefix=configs.ROUTER, tags=['Remove anything'])
 app.include_router(upscale_router, prefix=configs.ROUTER, tags=['Upscale'])

@@ -16,7 +16,3 @@ async def upscale_image_service(data: schemas.UpscaleImage):
     if output.get("status") == "FAILED":
         raise HTTPException(detail="Remove anything failed", status_code=400)
     return output
-    # if "output" not in output:
-    #     raise HTTPException(detail="Upscale image failed", status_code=400)
-
-    # return output["output"]["image"]
