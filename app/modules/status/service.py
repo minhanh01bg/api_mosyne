@@ -16,7 +16,7 @@ async def status_service(data: schemas.Status):
     if data.type == "remove_background":
         api_url = configs.API_URL_REMOVE_BACKGROUND_STATUS
         api_key = configs.API_KEY_MOSYNE
-    elif data.type == "extend_image":
+    elif data.type == "resize_image":
         api_url = configs.API_URL_EXTEND_IMAGE_STATUS
         api_key = configs.API_KEY_MOSYNE
     elif data.type == "replace_background_prompt":
@@ -44,7 +44,9 @@ async def status_service(data: schemas.Status):
     
         
     if output.get("status") == "FAILED":
+        configs.logger.info(f"Failed: {output} - {data.type}")
         raise HTTPException(detail="Remove background status failed", status_code=400)
+    
     if data.type == "generate_image":
         images = output.get("output", {}).get("images", [])
         if images == []:
@@ -69,6 +71,8 @@ async def status_service(data: schemas.Status):
         return {"image_urls": results}
 
     if output.get("status") == "COMPLETED":
+        print(output)
+        configs.logger.info(f"Completed: {output} - {data.type}")
         if "output" not in output:
             raise HTTPException(detail="Remove background status failed", status_code=400)
         if "image" not in output['output']:

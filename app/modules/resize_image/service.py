@@ -70,6 +70,8 @@ def test_padding_visual(image_path: str, padding: dict, save_path: str):
     resized_img.save(save_path)
 
 async def resize_image_service(data: schemas.ResizeImageRequest):
+    configs.logger.info(f'Resize image: data request: {data}')
+    
     response = requests.get(data.image)
     image = Image.open(io.BytesIO(response.content))
     image = ImageOps.exif_transpose(image)
@@ -124,8 +126,10 @@ async def resize_image_service(data: schemas.ResizeImageRequest):
     }
     # test_padding_visual(link_1, payload, f"alembic/padding_visual_{data.user_id}.png")
     output = await call_api(api_key=configs.API_KEY_MOSYNE, url=configs.API_URL_EXTEND_IMAGE, payload=payload)
-    # if output.get("status") == "FAILED":
-    #     raise HTTPException(detail="Replace background from image failed", status_code=400)
+
+    configs.logger.info(f'Resize image: payload runpod: {payload}')
+    configs.logger.info(f'Resize image: output runpod: {output}')
+    
     return {
         "image_reset": f"{configs.DOMAIN_LOCAL}/{link_1}",
         "image_zoom": f"{configs.DOMAIN_LOCAL}/{link_2}",
