@@ -131,8 +131,8 @@ async def resize_image_service(data: schemas.ResizeImageRequest):
     configs.logger.info(f'Resize image: output runpod: {output}')
     
     return {
-        "image_reset": f"{configs.DOMAIN_LOCAL}/{link_1}",
-        "image_zoom": f"{configs.DOMAIN_LOCAL}/{link_2}",
+        "image_reset": f"{configs.DOMAIN}/{link_1}",
+        "image_zoom": f"{configs.DOMAIN}/{link_2}",
         "payload": payload,
         "id": output.get("id"),
         "status": output.get("status")
