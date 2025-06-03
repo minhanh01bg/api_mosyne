@@ -2,6 +2,6 @@ from pydantic import BaseModel
 
 class ResizeImageRequest(BaseModel):
     image: str
-    width: int
-    height: int
+    width: float
+    height: float
     user_id: str

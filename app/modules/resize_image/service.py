@@ -78,8 +78,8 @@ async def resize_image_service(data: schemas.ResizeImageRequest):
     
     origin_width, origin_height = image.size
     # 
-    width = data.width
-    height = data.height
+    width = int(data.width)
+    height = int(data.height)
 
     scale = min(width / origin_width, height/origin_height)
     new_width = int(scale * origin_width)
