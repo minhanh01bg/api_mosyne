@@ -57,7 +57,7 @@ async def status_service(data: schemas.Status):
             file_name = random_filename(user_id="test", extension="png")
             img_pil = Image.open(io.BytesIO(base64.b64decode(img)))
             s3_key_folder = (
-                f"workshop"
+                f"{data.user_id}/generate_image"
             )
             check, s3_key = s3_client.upload_image(img_pil, file_name, s3_key_folder)
             
@@ -68,7 +68,7 @@ async def status_service(data: schemas.Status):
             raise HTTPException(
                 status_code=400, detail="Error: No image URLs in response")
 
-        return {"image_urls": results}
+        return {"images": results, "status": "COMPLETED"}
 
     if output.get("status") == "COMPLETED":
         print(output)

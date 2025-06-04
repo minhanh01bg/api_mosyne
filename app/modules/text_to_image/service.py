@@ -25,7 +25,6 @@ async def text_to_image_service(data: schemas.TextToImage):
     return output['output']['image']
 
 async def generate_image_service(data: schemas.Generate_image) -> dict:
-    _start = time.time()
     if data.prompt == "":
         raise HTTPException(detail="Please enter your prompt", status_code=400)
     
@@ -36,5 +35,5 @@ async def generate_image_service(data: schemas.Generate_image) -> dict:
     }
 
     response = await call_api(configs.API_KEY_EDUPROMPT, configs.API_URL_TEXT2IMAGE_DYNA, payload)
-
+    response['prompt'] = enhanced_prompt
     return response
