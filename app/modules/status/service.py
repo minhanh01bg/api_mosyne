@@ -33,7 +33,7 @@ async def status_service(data: schemas.Status):
         api_key = configs.API_KEY_MOSYNE
     elif data.type == "upscale":
         api_url = configs.API_URL_UPSCALE_IMAGE_STATUS
-        api_key = configs.API_KEY_VMH
+        api_key = configs.API_KEY_MOSYNE
     elif data.type=="generate_image":
         api_url = configs.API_URL_TEXT2IMAGE_DYNA_STATUS
         api_key = configs.API_KEY_EDUPROMPT
