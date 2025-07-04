@@ -38,7 +38,7 @@ async def replace_background_image_service(data: schemas.ReplaceBackgroundImage)
         "user_id": data.user_id,
     }
 
-    output = await call_api(api_key=configs.API_KEY_HIEUVM, url=configs.API_URL_REPLACE_BACKGROUND_IMAGE, payload=payload)
+    output = await call_api(api_key=configs.API_KEY_EDUPROMPT, url=configs.API_URL_REPLACE_BACKGROUND_IMAGE, payload=payload)
 
     if output.get("status") == "FAILED":
         raise HTTPException(detail="Replace background from image failed", status_code=400)
